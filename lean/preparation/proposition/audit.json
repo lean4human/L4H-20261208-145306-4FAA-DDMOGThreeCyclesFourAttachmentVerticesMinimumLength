@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Edgeless bases are permitted. On a nonempty base the label-weighted sum of weights cancels arc by arc, and the positive sum of labels forces the magic constant to zero. On the empty base, zero is vacuous.",
+      "clause": "finite-labeled-oriented-base",
+      "conclusion": "The graph and label function both enter the weighted join.",
+      "definitions": "Asymmetric adjacency excludes loops and opposite pairs of arcs. The DDM predicate requires the consecutive bijection and a common incoming-minus-outgoing weight.",
+      "dependencies": "Definitions 1.1–1.2 and finite sums over Mathlib Digraph.",
+      "hypotheses": "The base has finite order n and uses each label between 1 and n once.",
+      "nonvacuity": "The attainment proof takes the edgeless order-four base with labels 1 through 4.",
+      "quantifiers": "For each length, feasibility allows any finite base and a specified DDM labeling of that base.",
+      "scope_and_credit": "Definition 1.2 credits Altman et al. The four authors of arXiv:2611.10196v1 pose the minimum question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For L ≥ 3 the predecessor and successor of each vertex are distinct, so its internal weight under a bijection is nonzero.",
+      "clause": "three-directed-cycles",
+      "conclusion": "The ornament has three vertex-disjoint consistently directed cycles.",
+      "definitions": "Fin 3 indexes the cycles. Adjacency preserves that index and adds one modulo L in Fin L.",
+      "dependencies": "Question 1.10 and the paper's directed-cycle convention in §2.",
+      "hypotheses": "The feasibility predicate requires 3 ≤ L.",
+      "nonvacuity": "At L = 5 the proof constructs three directed pentagons.",
+      "quantifiers": "A single L is used for all three components.",
+      "scope_and_credit": "Question 1.10 specialized to p = 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The signed sums at base vertices use actual labels, with the base order included.",
+      "clause": "consecutive-cycle-labels",
+      "conclusion": "The combined label function is Sum.elim g h, retaining both label functions.",
+      "definitions": "The upper endpoint is n + card W, which equals n + 3L at Positions L.",
+      "dependencies": "Definition 1.5 and equation (1).",
+      "hypotheses": "The base and all cycle vertices are disjoint, and the consecutive label intervals are disjoint.",
+      "nonvacuity": "The witness uses each label 5 through 19 once on the cycles.",
+      "quantifiers": "One label function covers all three cycles.",
+      "scope_and_credit": "Definition 1.5 credits Aceska, Lort and Ripperger's arXiv:2606.16001v1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With positive base labels a zero internal weight would give no cross arc, and a magnitude greater than n is outside the permissible range.",
+      "clause": "unshifted-weighted-join",
+      "conclusion": "Positive internal weights give an outgoing cross arc at the cycle vertex and negative weights give an incoming cross arc, canceling the internal weight there.",
+      "definitions": "The internal weight is the incoming label sum minus the outgoing label sum, which is predecessor minus successor on a directed cycle. The join preserves both original arc sets.",
+      "dependencies": "Definition 1.4 at shift zero, Definition 1.5, and the fixed upstream weighted-sum correspondence.",
+      "hypotheses": "The weighted sum is taken at shift zero. Every nonzero weight magnitude is a base label.",
+      "nonvacuity": "The pentagons give 15 internal arcs and 15 cross arcs on the edgeless base.",
+      "quantifiers": "Each cycle vertex uses its own internal weight and the unique base vertex carrying the matching magnitude.",
+      "scope_and_credit": "Definition 1.4 credits Aceska et al., arXiv:2601.20492.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The four labels can vary over the base label interval. Feasibility forces n ≥ 4.",
+      "clause": "four-incident-base-vertices",
+      "conclusion": "The orientation, combined DDM condition and exact count together express a four-node ornament.",
+      "definitions": "The filter counts vertices in the base and the joined labeling is required to be DDM.",
+      "dependencies": "Definition 1.5 and Theorem 1.7. The fixed Lean correspondence also derives balance from a feasible join.",
+      "hypotheses": "The fiber of each ornament weight magnitude attaches to the base vertex with that label.",
+      "nonvacuity": "The order-four witness uses labels 1 through 4, with both signed sums equal at each magnitude.",
+      "quantifiers": "The count ranges over distinct base vertices incident to at least one cross arc in either direction.",
+      "scope_and_credit": "Question 1.10 specialized to s = 4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Three triangles have nine vertices, fewer than the twelve required by four balanced classes. With three quadrilaterals, the four singleton-side labels of the balanced classes would have to sum to 6n + 39. Their upper bounds force n ≤ 4, and at n = 4 their distinctness gives a sum at most 58 < 63.",
+      "clause": "attained-least-length",
+      "conclusion": "The least feasible common length is five.",
+      "definitions": "IsLeast combines membership in feasibleLengths with the lower bound for the entire set.",
+      "dependencies": "TrureTuring DDMOGFourNodeThreeCycles.threeCycles_fourNode_minimum at 6c7958c1a9364a81a5d84f1ec67bd3484a2915ea.",
+      "hypotheses": "FeasibleLengths uses exactly the weighted sum and labels from Definitions 1.4–1.5 at p = 3 and s = 4.",
+      "nonvacuity": "The fixed theorem supplies the edgeless four-vertex witness. It also gives pentagons for each labeled oriented DDM base of order four.",
+      "quantifiers": "Membership at five is existential over bases and their labelings. The lower bound applies to every feasible length and to each base and labeling that witnesses feasibility.",
+      "scope_and_credit": "The four paper authors posed the general question. Corollary 2.9 settles p = 4 at s = 4 and uses the related twelve-label obstruction. The full three-cycle instance is due to the TrureTuring contributors.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9d21415b24d43df92cbe98e7ee6f395fd8a487d2aec4df392deef753ac69dd59",
+  "repository": "lean4human/L4H-20261208-145306-4FAA-DDMOGThreeCyclesFourAttachmentVerticesMinimumLength",
+  "reviewer_operation": "site-review-OVnV5WFxmGtKYTuuOmG8buqz2VmGEt0jxN7-8poeVdA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Question 1.10 minimizes the common length without fixing a base. Definition 1.5 tests a labeled join on any proposed base. The bilingual manuscript and fixed Lean target preserve the consecutive labels, arc directions and exact count for p = 3 and s = 4. Every feasible attachment contributes a length to the set and the specified witness supplies membership at five. Theorem 1.7 gives the source balance criterion. Corollary 2.9 treats four cycles at four sites and supplies a related obstruction, while the three-cycle attainment and universal lower bound are established in the separately credited fixed TrureTuring proof. The precursor arXiv:2606.16001v1 studies four-cycle constructions and asks about minimum ornament order, a different optimization.",
+  "source_digest": "3735fa29d70d55580f6b7245a1bed392616e735b909c335aa34a4d68a2b0e247",
+  "target_id": "proposition"
+}

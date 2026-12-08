@@ -1,0 +1,108 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The base is an orientation of a finite simple graph of order $n$ with a specified DDM labeling $g$ bijective onto $\\{1,\\ldots,n\\}$.",
+      "id": "finite-labeled-oriented-base",
+      "lean_fragment": "∃ (V : Type) (_ : Fintype V) (G : Digraph V) (g : V → ℤ),\n      Std.Asymm G.Adj ∧ IsDDMLabeling G g",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "three vertex-disjoint directed $L$-cycles",
+      "id": "three-directed-cycles",
+      "lean_fragment": "abbrev FourNodeThreeCycles.Positions (L : ℕ) := Fin 3 × Fin L",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "together carry one bijective labeling $h$ onto $\\{n+1,\\ldots,n+3L\\}$",
+      "id": "consecutive-cycle-labels",
+      "lean_fragment": "Set.BijOn h Set.univ\n    (Set.Icc ((Fintype.card V : ℤ) + 1) ((Fintype.card V : ℤ) + Fintype.card W))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If $w(x)=a>0$, add the arc from $x$ to the base vertex labeled $a$. If $w(x)=-a<0$, add the arc from that base vertex to $x$.",
+      "id": "unshifted-weighted-join",
+      "lean_fragment": "| .inl v, .inl u => G.Adj v u\n    | .inr x, .inr y => H.Adj x y\n    | .inl v, .inr x => weight H h x = -g v\n    | .inr x, .inl v => weight H h x = g v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The combined labeling must be DDM and exactly four distinct base vertices must be incident to the added arcs.",
+      "id": "four-incident-base-vertices",
+      "lean_fragment": "Std.Asymm joined.Adj ∧\n  IsDDMLabeling joined (Sum.elim g h) ∧\n  (Finset.univ.filter fun v => ∃ x,\n    joined.Adj (.inl v) (.inr x) ∨ joined.Adj (.inr x) (.inl v)).card = 4",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Exhibit attainment at $L=5$ and prove the lower bound $L\\ge 5$ for every feasible attachment on any such base with its given labeling.",
+      "id": "attained-least-length",
+      "lean_fragment": "IsLeast FourNodeThreeCycles.feasibleLengths 5",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-75ff6f10e51973164a2259fcfc691c4f2e238695",
+  "reading": {
+    "en": {
+      "contribution": "Three directed pentagons attain the minimum on an edgeless four-vertex base. Every feasible attachment on a finite oriented base with its specified DDM labeling has common length at least five.",
+      "credit": "Roza Aceska, McKailyn Lort, Allison Ripperger and Zach Wilcher posed Question 1.10 in arXiv:2611.10196v1. The TrureTuring contributors prove this instance in threeCycles_fourNode_minimum at 6c7958c1a9364a81a5d84f1ec67bd3484a2915ea.",
+      "motivation": "Question 1.10 asks for the least common length for prescribed numbers of directed cycles and attachment vertices. This instance fixes three cycles and four distinct attachment vertices.",
+      "statement": "Restrict Question 1.10 to $p=3$ and $s=4$. A common length $L\\ge 3$ is feasible if three vertex-disjoint directed $L$-cycles form an ornament with exactly four attachment vertices on some finite difference distance magic oriented base. Prove that the least feasible length is $5$. Exhibit attainment at $L=5$ and prove the lower bound $L\\ge 5$ for every feasible attachment on any such base with its given labeling.",
+      "title": "Minimum common length of three directed cycles with exactly four attachment vertices"
+    },
+    "zh": {
+      "contribution": "三个有向五边形可在四阶无边基图上达到最小值。对任意带指定差分距离幻标号的有限定向基图，每个可行连接的公共圈长至少为五。",
+      "credit": "Roza Aceska、McKailyn Lort、Allison Ripperger 与 Zach Wilcher 在 arXiv:2611.10196v1 提出问题 1.10。本子问由 TrureTuring 贡献者在固定提交 6c7958c1a9364a81a5d84f1ec67bd3484a2915ea 的 threeCycles_fourNode_minimum 证明。",
+      "motivation": "问题 1.10 固定有向圈数与连接点数，询问可行的最小公共圈长。本站题面取三个有向圈和四个不同的连接点。",
+      "statement": "将问题 1.10 限定为 $p=3$、$s=4$。给定公共圈长 $L\\ge 3$，若存在一个有限差分距离幻定向基图，使三个顶点互不相交的有向 $L$ 圈构成恰有四个连接点的饰图，则称 $L$ 可行。证明最小可行圈长为 $5$。给出达到 $L=5$ 的构造，并证明对任意这样的基图及其给定标号，每个可行的连接都满足 $L\\ge 5$。",
+      "title": "恰有四个连接点的三个有向圈的最小公共圈长"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-145306-4FAA-DDMOGThreeCyclesFourAttachmentVerticesMinimumLength",
+  "review_scope": {
+    "boundary_cases": "Cycle lengths start at three. Isolated vertices and edgeless bases are allowed. Exactly four distinct cross-arc endpoints in the base force base order at least four.",
+    "correspondence": {
+      "conclusion": "Length five is feasible and all feasible lengths are at least five.",
+      "correspondence": "The finite digraphs encode the weighted join directly, and IsLeast requires the attaining example and lower bound.",
+      "definitions": "Definitions 1.1–1.2 give finite simple orientations and DDM labels. Definitions 1.4–1.5 and equation (1) give the unshifted weighted sum, consecutive labels and the attachment count.",
+      "hypotheses": "For feasibility there is a finite oriented DDM base with its specified labeling, three disjoint consistently directed cycles at common length L ≥ 3, and one cycle labeling giving a DDM join at exactly four sites.",
+      "reviewer": "site-review-OVnV5WFxmGtKYTuuOmG8buqz2VmGEt0jxN7-8poeVdA",
+      "scope": "The minimum is over finite labeled bases. The verified witness uses order four, and the lower bound holds at arbitrary base order.",
+      "source_statement": "Aceska, Lort, Ripperger and Wilcher, Questions of minimality for DDMOGs and cycle ornaments, arXiv:2611.10196v1, 6 November 2026, §1.2, p. 4, Question 1.10 at p = 3 and s = 4."
+    },
+    "dependencies": "The target uses Mathlib. The Lean solution applies the fixed TrureTuring theorem's existential attainment clause and universal lower bound.",
+    "domains": "Finite vertex types with asymmetric adjacency, integer labels, and natural cycle lengths. The cycles are indexed by Fin 3 × Fin L.",
+    "nonvacuity": "The fixed proof attains length five. Independently reconstructing its witness gives 19 vertices, 30 arcs and zero weight at every vertex.",
+    "preparer": "site-publication-75ff6f10e51973164a2259fcfc691c4f2e238695",
+    "reviewer": "site-review-OVnV5WFxmGtKYTuuOmG8buqz2VmGEt0jxN7-8poeVdA",
+    "source_sha256": "3735fa29d70d55580f6b7245a1bed392616e735b909c335aa34a4d68a2b0e247",
+    "target_digest": "fdd67bfd1f03e2a575a217a0ce7eb971f2ffb5446590976ce695eef214d0add5"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Roza Aceska",
+      "McKailyn Lort",
+      "Allison Ripperger",
+      "Zach Wilcher"
+    ],
+    "locator": "arXiv:2611.10196v1, §1.2 Question 1.10 at p = 3 and s = 4, with §1.1 Definitions 1.1–1.5, equation (1) and Theorem 1.7.",
+    "path": "README.md",
+    "prior_credit": "Aceska, Lort, Ripperger and Wilcher posed Question 1.10. Their Corollary 2.9 gives length four with four cycles and four attachment vertices. The TrureTuring contributors proved the three-cycle case at four attachment vertices in threeCycles_fourNode_minimum at 6c7958c1a9364a81a5d84f1ec67bd3484a2915ea. They exclude short lengths on every labeled oriented DDM base and construct three pentagons on every order-four labeled oriented DDM base.",
+    "revision": "75ff6f10e51973164a2259fcfc691c4f2e238695",
+    "sha256": "3735fa29d70d55580f6b7245a1bed392616e735b909c335aa34a4d68a2b0e247"
+  },
+  "source_digest": "3735fa29d70d55580f6b7245a1bed392616e735b909c335aa34a4d68a2b0e247",
+  "sources": {
+    "README.md": {
+      "sha256": "3735fa29d70d55580f6b7245a1bed392616e735b909c335aa34a4d68a2b0e247"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.Digraph.Orientation\nimport Mathlib.Algebra.BigOperators.Fin\nimport Mathlib.Data.Int.Interval\nimport Mathlib.Tactic\n\nopen scoped BigOperators\n\nopen Classical in\n/-- Vertex weight is the incoming label sum minus the outgoing label sum. -/\nnoncomputable def FourNodeThreeCycles.weight {V : Type} [Fintype V]\n    (D : Digraph V) (f : V → ℤ) (x : V) : ℤ :=\n  (∑ y, if y ∈ {y | D.Adj y x} then f y else 0) -\n    (∑ y, if y ∈ {y | D.Adj x y} then f y else 0)\n\n/-- A consecutive bijection with one common weight. That weight is zero on an\noriented graph, as recorded after Definition 1.2. -/\ndef FourNodeThreeCycles.IsDDMLabeling {V : Type} [Fintype V]\n    (D : Digraph V) (f : V → ℤ) : Prop :=\n  Set.BijOn f Set.univ (Set.Icc (1 : ℤ) (Fintype.card V : ℤ)) ∧\n    ∃ k : ℕ, ∀ v, weight D f v = (k : ℤ)\n\n/-- The first coordinate identifies one of the three cycles. -/\nabbrev FourNodeThreeCycles.Positions (L : ℕ) := Fin 3 × Fin L\n\n/-- Each arc points to the cyclic successor within the same component. -/\ndef FourNodeThreeCycles.cycles (L : ℕ) [NeZero L] : Digraph (Positions L) :=\n  ⟨fun x y => y = (x.1, x.2 + 1)⟩\n\n/-- Definition 1.4 at shift zero. Positive ornament weights send arcs to\nthe corresponding base vertex and negative weights receive arcs from it. -/\nnoncomputable def FourNodeThreeCycles.weightedJoin {V W : Type} [Fintype W]\n    (G : Digraph V) (g : V → ℤ) (H : Digraph W) (h : W → ℤ) : Digraph (V ⊕ W) where\n  Adj\n    | .inl v, .inl u => G.Adj v u\n    | .inr x, .inr y => H.Adj x y\n    | .inl v, .inr x => weight H h x = -g v\n    | .inr x, .inl v => weight H h x = g v\n\nopen Classical in\n/-- Definition 1.5 with exactly four distinct base vertices incident to\ncross arcs. The combined labeling preserves both given label functions. -/\ndef FourNodeThreeCycles.Attaches {V W : Type} [Fintype V] [Fintype W]\n    (G : Digraph V) (g : V → ℤ) (H : Digraph W) (h : W → ℤ) : Prop :=\n  Set.BijOn h Set.univ\n    (Set.Icc ((Fintype.card V : ℤ) + 1) ((Fintype.card V : ℤ) + Fintype.card W)) ∧\n  (∀ x, weight H h x = 0 ∨ ∃ v, |weight H h x| = g v) ∧\n  let joined := weightedJoin G g H h\n  Std.Asymm joined.Adj ∧\n  IsDDMLabeling joined (Sum.elim g h) ∧\n  (Finset.univ.filter fun v => ∃ x,\n    joined.Adj (.inl v) (.inr x) ∨ joined.Adj (.inr x) (.inl v)).card = 4\n\n/-- Feasibility quantifies over all finite oriented bases with a given DDM\nlabeling, and requires one joint labeling of the three cycles. -/\ndef FourNodeThreeCycles.feasibleLengths : Set ℕ :=\n  {L | ∃ hL : 3 ≤ L, letI : NeZero L := ⟨by omega⟩\n    ∃ (V : Type) (_ : Fintype V) (G : Digraph V) (g : V → ℤ),\n      Std.Asymm G.Adj ∧ IsDDMLabeling G g ∧\n        ∃ h, Attaches G g (cycles L) h}\n\n/-- Common length five is attained and every feasible length is at least five. -/\ndef wishpool_target_prop : Prop :=\n  IsLeast FourNodeThreeCycles.feasibleLengths 5\n",
+    "state": "preparing",
+    "target_digest": "fdd67bfd1f03e2a575a217a0ce7eb971f2ffb5446590976ce695eef214d0add5"
+  },
+  "target_id": "proposition"
+}
