@@ -24,6 +24,30 @@
           "value": "最小值 $5$ 确定了三个有向圈能使恰四个连接点同时达到权平衡的最短公共圈长。"
         }
       },
+      "review": {
+        "boundary_cases": "Cycle lengths start at three. Isolated vertices and edgeless bases are allowed. Exactly four distinct cross-arc endpoints in the base force base order at least four.",
+        "correspondence": {
+          "conclusion": "Length five is feasible and all feasible lengths are at least five.",
+          "correspondence": "The finite digraphs encode the weighted join directly, and IsLeast requires the attaining example and lower bound.",
+          "definitions": "Definitions 1.1–1.2 give finite simple orientations and DDM labels. Definitions 1.4–1.5 and equation (1) give the unshifted weighted sum, consecutive labels and the attachment count.",
+          "hypotheses": "For feasibility there is a finite oriented DDM base with its specified labeling, three disjoint consistently directed cycles at common length L ≥ 3, and one cycle labeling giving a DDM join at exactly four sites.",
+          "reviewer": "site-review-OVnV5WFxmGtKYTuuOmG8buqz2VmGEt0jxN7-8poeVdA",
+          "scope": "The minimum is over finite labeled bases. The verified witness uses order four, and the lower bound holds at arbitrary base order.",
+          "source_statement": "Aceska, Lort, Ripperger and Wilcher, Questions of minimality for DDMOGs and cycle ornaments, arXiv:2611.10196v1, 6 November 2026, §1.2, p. 4, Question 1.10 at p = 3 and s = 4."
+        },
+        "dependencies": "The target uses Mathlib. The Lean solution applies the fixed TrureTuring theorem's existential attainment clause and universal lower bound.",
+        "domains": "Finite vertex types with asymmetric adjacency, integer labels, and natural cycle lengths. The cycles are indexed by Fin 3 × Fin L.",
+        "evidence": {
+          "audit_sha256": "73f4fd2e3a50ed8693163a99cdce6b3684f36b5b9c7257c444772bddd776c61f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9d21415b24d43df92cbe98e7ee6f395fd8a487d2aec4df392deef753ac69dd59"
+        },
+        "nonvacuity": "The fixed proof attains length five. Independently reconstructing its witness gives 19 vertices, 30 arcs and zero weight at every vertex.",
+        "preparer": "site-publication-75ff6f10e51973164a2259fcfc691c4f2e238695",
+        "reviewer": "site-review-OVnV5WFxmGtKYTuuOmG8buqz2VmGEt0jxN7-8poeVdA",
+        "source_sha256": "3735fa29d70d55580f6b7245a1bed392616e735b909c335aa34a4d68a2b0e247",
+        "target_digest": "fdd67bfd1f03e2a575a217a0ce7eb971f2ffb5446590976ce695eef214d0add5"
+      },
       "source": {
         "authors": [
           "Roza Aceska",
@@ -37,7 +61,7 @@
         "revision": "75ff6f10e51973164a2259fcfc691c4f2e238695",
         "sha256": "3735fa29d70d55580f6b7245a1bed392616e735b909c335aa34a4d68a2b0e247"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "fdd67bfd1f03e2a575a217a0ce7eb971f2ffb5446590976ce695eef214d0add5"
     }
   }
